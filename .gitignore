@@ -15,8 +15,6 @@ Thumbs.db
 .env
 .env.local
 
-# DB data
-db-data/
 
 # VS Code
 .vscode/

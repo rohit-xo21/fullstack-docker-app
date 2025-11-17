@@ -1,5 +1,5 @@
 # Use Node.js base image
-FROM node:14-alpine
+FROM node:21-alpine
 
 # Set working directory in container
 WORKDIR /app
@@ -7,14 +7,14 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install
+# Install dependencies (include dev deps so Vite is available)
+RUN npm install --include=dev
 
 # Copy application code
 COPY . .
 
 # Expose port
-EXPOSE 3000
+EXPOSE 5173
 
 # Define start command for development
-CMD ["npm", "start"]
+CMD ["npm", "run", "dev"]
