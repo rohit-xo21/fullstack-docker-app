@@ -1,5 +1,6 @@
 const express = require('express');
 const { Client } = require('pg');
+const cors = require('cors');
 const app = express();
 const port = 5000;
 
@@ -14,6 +15,8 @@ const dbClient = new Client({
 dbClient.connect()
   .then(() => console.log('Connected to Postgres'))
   .catch((err) => console.error('Failed to connect to Postgres', err));
+
+app.use(cors());
 
 app.get('/api', async (req, res) => {
   try {
